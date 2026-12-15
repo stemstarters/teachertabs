@@ -24,6 +24,12 @@ svg{flex:none}
 .wrap{position:relative;width:min(100%,1400px,calc((100vh - 16px)*1280/880));margin:0 auto;aspect-ratio:1280/880}
 .stage{position:absolute;left:0;top:0;width:1280px;height:880px;transform:scale(var(--k));transform-origin:0 0}
 .abs{position:absolute}
+.bokeh{position:absolute;inset:0 0 274px 0;overflow:hidden;pointer-events:none}
+.bokeh i{position:absolute;border-radius:50%;filter:blur(3px);animation:glow 7s ease-in-out infinite}
+.bokeh i.w{background:radial-gradient(circle,rgba(255,255,255,.95) 0 35%,rgba(255,255,255,0) 70%)}
+.bokeh i.t{background:radial-gradient(circle,var(--bk) 0 30%,transparent 70%);opacity:.5}
+@keyframes glow{50%{opacity:.45;transform:scale(.92)}}
+
 .spark{position:absolute;font-size:22px;color:var(--fourth)}
 .desk{left:0;top:606px;width:1280px;height:206px;background:linear-gradient(#e6e1d9,#f8f6f3);clip-path:polygon(3% 0,97% 0,100% 100%,0 100%)}
 .deskfront{left:0;top:812px;width:1280px;height:30px;background:linear-gradient(#fff 0 3px,#f2efea 3px,#d6cfc4);box-shadow:0 12px 20px rgba(0,0,0,.18)}
@@ -176,6 +182,7 @@ footer a{color:inherit}
 <main class="room" aria-label="TeacherTabs classroom desk">
  <div class="wrap" id="wrap">
   <div class="stage" id="stage">
+   <div class="bokeh" aria-hidden="true"><i class="w" style="left:40px;top:40px;width:64px;height:64px;animation-delay:-0s"></i><i class="w" style="left:250px;top:20px;width:44px;height:44px;animation-delay:-1.5s"></i><i class="t" style="left:330px;top:150px;width:34px;height:34px;animation-delay:-3s"></i><i class="w" style="left:560px;top:10px;width:52px;height:52px;animation-delay:-2.2s"></i><i class="t" style="left:760px;top:30px;width:30px;height:30px;animation-delay:-0.8s"></i><i class="w" style="left:1000px;top:8px;width:58px;height:58px;animation-delay:-3.5s"></i><i class="w" style="left:1180px;top:120px;width:46px;height:46px;animation-delay:-1s"></i><i class="t" style="left:1230px;top:330px;width:36px;height:36px;animation-delay:-4s"></i><i class="w" style="left:16px;top:330px;width:40px;height:40px;animation-delay:-2.8s"></i><i class="w" style="left:330px;top:470px;width:30px;height:30px;animation-delay:-5s"></i><i class="w" style="left:1130px;top:250px;width:26px;height:26px;animation-delay:-0.4s"></i><i class="t" style="left:880px;top:40px;width:24px;height:24px;animation-delay:-2s"></i></div>
    <span class="spark" style="right:60px;top:60px" aria-hidden="true">✦</span><span class="spark" style="right:150px;top:22px;font-size:15px;color:var(--second)" aria-hidden="true">✦</span>
    <div class="abs desk"></div><div class="abs deskfront"></div><div class="abs floor"></div>
 
@@ -327,7 +334,7 @@ function applyTheme(){
   '--wall':`linear-gradient(${mix(tint,'#ffffff',.6)},#f8f6f2)`,'--floor':'#cfc8bc',
   '--shell':`linear-gradient(90deg,${dark},${mix(main,'#ffffff',.75)} 45%,${main})`,'--bezel':mix(tint,'#ffffff',.4),
   '--wp':`radial-gradient(${mix(main,'#ffffff',.07)} 1.4px,transparent 1.9px) 0 0/24px 24px,linear-gradient(160deg,${mix(main,'#ffffff',.14)},#ffffff 70%)`,
-  '--n0':mix(main,'#ffffff',.22),'--n1':mix(second,'#ffffff',.3),'--n2':mix(third,'#ffffff',.4),'--n3':mix(fourth,'#ffffff',.25),
+  '--bk':mix(main,'#ffffff',.35),'--n0':mix(main,'#ffffff',.22),'--n1':mix(second,'#ffffff',.3),'--n2':mix(third,'#ffffff',.4),'--n3':mix(fourth,'#ffffff',.25),
   '--plate':`linear-gradient(${mix(main,'#ffffff',.85)},${main})`,'--plateText':mix(third,'#ffffff',.6),'--ring':mix(main,'#ffffff',.25)};
  const T=tapes(main,second,third,fourth);['--ta','--tb','--tc','--td'].forEach((k,i)=>v[k]=T[i]);
  for(const k in v)root.style.setProperty(k,v[k]);
