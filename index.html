@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TeacherTabs</title>
-<meta name="claude:search" content="TeacherTabs is a teacher's toolkit shown as a giant cute computer on a wooden teacher's desk with a pencil cup, an apple, a mug and a nameplate. Teaching tools appear as colorful folders on the computer's desktop; open the Tab Library to add more, drag folders around, drop them in Lost and found, change the wallpaper, and keep a sticky note. Looks like a playful red, white and blue desktop operating system in a classroom; similar to an app launcher or personal start page.">
+<meta name="claude:search" content="TeacherTabs is a teacher's toolkit shown as a giant cute computer on a wooden teacher's desk with a pencil cup, an apple, a mug and a nameplate. Teaching tools appear as colorful folders on the computer's desktop; open the Tab Library to add more, drag folders around, drop them in Lost and found, change the wallpaper, and keep a sticky note. Looks like a playful kawaii red, white and blue desktop in a classroom, with smiling desk friends and twinkling sparkles; similar to an app launcher or personal start page.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='20' rx='5' fill='%231d4ed8'/%3E%3Crect x='5' y='7' width='22' height='14' rx='3' fill='%238ec5ff'/%3E%3Crect x='8' y='11' width='9' height='7' rx='1.5' fill='%23e5484d'/%3E%3Crect x='8' y='9.5' width='4' height='2.5' rx='1' fill='%23e5484d'/%3E%3Crect x='12' y='25' width='8' height='4' rx='1' fill='%231d4ed8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Gaegu:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -26,10 +26,22 @@ svg{width:22px;height:22px;flex:none}
 <style>
 .room{position:relative;z-index:2;padding:clamp(18px,3vw,36px) 16px 0;max-width:1180px;margin:0 auto}
 </style>
+<style>
+.sp{position:absolute;color:var(--c);animation:tw 2.6s ease-in-out infinite;z-index:0;pointer-events:none}
+.sp svg{width:var(--s);height:var(--s)}
+@keyframes tw{50%{transform:scale(.6) rotate(20deg);opacity:.5}}
+.cloud{position:absolute;width:90px;height:34px;background:#fff;border-radius:40px;opacity:.85;z-index:0}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:40px;height:40px;left:14px;top:-18px}.cloud::after{width:30px;height:30px;left:46px;top:-12px}
+@media(max-width:700px){.sp,.cloud{display:none}}
+</style>
 <div class="room">
+<span class="sp" style="left:2%;top:6%;--c:#ffd24d;--s:26px;animation-delay:0s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="sp" style="left:96%;top:14%;--c:#e5484d;--s:20px;animation-delay:0.6s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="sp" style="left:3%;top:58%;--c:#8ec5ff;--s:18px;animation-delay:1.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="sp" style="left:95%;top:64%;--c:#ffd24d;--s:24px;animation-delay:0.3s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="sp" style="left:50%;top:0.5%;--c:#ff8fab;--s:16px;animation-delay:0.9s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="cloud" style="left:1%;top:28%"></span><span class="cloud" style="right:1%;top:40%;transform:scale(.8)"></span>
 <style>
 .mon{background:#fff;border:5px solid var(--blue);border-radius:clamp(20px,3vw,34px);padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) clamp(30px,3.6vw,42px);box-shadow:0 8px 0 var(--blue);position:relative;max-width:1060px;margin:0 auto}
-.mon::after{content:'';position:absolute;bottom:clamp(9px,1.2vw,14px);left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red)}
+.mon::after{content:none}
+.mface{position:absolute;bottom:clamp(6px,.9vw,10px);left:50%;transform:translateX(-50%);width:56px;height:22px}
+.mface svg{width:56px;height:22px}
 .stand{width:min(180px,30%);height:26px;margin:0 auto;background:var(--blue);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
 .base{width:min(280px,46%);height:12px;margin:0 auto;background:var(--blue);border-radius:8px}
 #scr{position:relative;aspect-ratio:16/10;border-radius:clamp(10px,1.4vw,16px);overflow:hidden;background:linear-gradient(#8ec5ff,#d6ecff);user-select:none;-webkit-user-select:none;touch-action:none}
@@ -50,16 +62,18 @@ svg{width:22px;height:22px;flex:none}
 .fold{width:62px;height:46px;position:relative;border-radius:4px 8px 8px 8px;display:grid;place-items:center;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .fold::before{content:'';position:absolute;left:0;top:-8px;width:26px;height:10px;border-radius:5px 5px 0 0;background:inherit;filter:brightness(.88)}
 .fold svg{width:24px;height:24px}
+.fold i{position:absolute;bottom:7px;width:9px;height:5px;border-radius:50%;background:#ffb3c1;opacity:.9}.fold i:first-child{left:8px}.fold i:last-child{right:8px}
 .bin{right:10px;bottom:76px;left:auto}
 @media(max-width:640px){.bin{bottom:auto;top:52%}}
 .bin .can{width:50px;height:52px;display:grid;place-items:center;background:#fff;border:3px solid var(--blue);border-radius:6px 6px 12px 12px;color:var(--blue);position:relative}
 .bin .can::before{content:'';position:absolute;top:-9px;left:-6px;right:-6px;height:7px;background:var(--red);border-radius:4px}
 .bin.hot .can{background:var(--yellow);transform:scale(1.12)}
+.can .bf{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:34px;height:10px}
 .bin b{position:absolute;top:-4px;right:14px;background:var(--red);color:#fff;font-size:12px;border-radius:99px;padding:0 7px}
 @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
    <div id="icons"></div>
-   <button class="ico bin" id="bin" aria-label="Lost and found"><div class="can"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></div><span>Lost and found</span></button>
+   <button class="ico bin" id="bin" aria-label="Lost and found"><div class="can"><svg class="bf" viewBox="0 0 34 10" aria-hidden="true"><ellipse cx="5" cy="6" rx="4" ry="2.2" fill="#ffb3c1"/><ellipse cx="29" cy="6" rx="4" ry="2.2" fill="#ffb3c1"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></div><span>Lost and found</span></button>
 
 <style>
 #note{position:absolute;top:44px;right:16px;width:min(200px,42%);background:#fff3a6;color:#3b3000;padding:22px 12px 10px;box-shadow:0 4px 10px rgba(0,0,0,.15);transform:rotate(2deg);z-index:3}
@@ -121,9 +135,10 @@ svg{width:22px;height:22px;flex:none}
 #toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);background:#1c2a4a;color:#fff;padding:8px 14px;border-radius:10px;font-weight:700;z-index:40;font-size:14px;white-space:nowrap}
 #toast[hidden]{display:none}
 </style>
-   <div id="hello"><div><b id="hi">Good morning!</b><span class="hand">your desktop is ready</span></div></div>
+   <div id="hello"><div><b id="hi">Good morning!</b><span class="hand">✧ your desktop is ready ✧</span></div></div>
    <div id="toast" hidden role="status"></div>
   </div>
+  <div class="mface"><svg viewBox="0 0 56 22" aria-hidden="true"><ellipse cx="8" cy="14" rx="5" ry="3" fill="#ffb3c1"/><ellipse cx="48" cy="14" rx="5" ry="3" fill="#ffb3c1"/><circle cx="17" cy="9" r="3" fill="#1c2a4a"/><circle cx="39" cy="9" r="3" fill="#1c2a4a"/><circle cx="18" cy="8" r="1" fill="#fff"/><circle cx="40" cy="8" r="1" fill="#fff"/><path d="M24 12q4 5 8 0" stroke="#1c2a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
  </div>
  <div class="stand"></div><div class="base"></div>
 </div>
@@ -136,6 +151,7 @@ svg{width:22px;height:22px;flex:none}
 .left svg,.right svg{width:auto;height:var(--h,70px)}
 .plate{background:linear-gradient(#2a3a66,#1c2a4a);color:#fff;border-radius:8px 8px 4px 4px;padding:8px 18px 10px;box-shadow:0 6px 0 #0f1830;text-align:center}
 .plate h1{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(22px,3vw,32px);line-height:1.1;color:#ffd24d}
+.plate .star{color:#ff8fab;font-size:.6em;vertical-align:middle}
 .plate small{display:block;font-size:13px;color:#cfd8f2}
 .sticky{background:#fff3a6;color:#3b3000;padding:10px 14px;transform:rotate(-3deg);box-shadow:0 4px 8px rgba(0,0,0,.18);font-size:20px;line-height:1.15;max-width:250px}
 .sticky span{display:block}
@@ -145,14 +161,14 @@ footer{text-align:center;color:#fff;font-size:14px;margin-top:10px;position:rela
 <div class="desk">
  <div class="stuff">
   <div class="left" aria-hidden="true">
-   <svg viewBox="0 -8 60 104" style="--h:110px"><rect x="27" y="2" width="6" height="44" rx="2" fill="#ffd24d" transform="rotate(-8 30 46)"/><path d="M26 2l4-8 4 8z" fill="#f2c79a" transform="rotate(-8 30 46)"/><rect x="36" y="10" width="6" height="40" rx="2" fill="#e5484d" transform="rotate(10 39 48)"/><rect x="18" y="14" width="6" height="36" rx="2" fill="#2ec4b6" transform="rotate(-18 21 50)"/><path d="M10 42h40l-4 52H14z" fill="#1d4ed8"/><path d="M10 42h40v6H10z" fill="#1741b5"/><circle cx="30" cy="70" r="7" fill="#fff" opacity=".9"/></svg>
-   <svg viewBox="0 0 70 70" style="--h:72px"><path d="M35 20c-6-6-30-6-30 18s16 30 22 30c4 0 5-2 8-2s4 2 8 2c6 0 22-6 22-30S41 14 35 20z" fill="#e5484d"/><path d="M35 20c0-8 3-14 8-16" stroke="#6b3d1a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 10c6-6 16-4 18 0-6 4-14 4-18 0z" fill="#2ec4b6"/><ellipse cx="20" cy="34" rx="4" ry="8" fill="#fff" opacity=".35"/></svg>
+   <svg viewBox="0 -8 60 104" style="--h:110px"><rect x="27" y="2" width="6" height="44" rx="2" fill="#ffd24d" transform="rotate(-8 30 46)"/><path d="M26 2l4-8 4 8z" fill="#f2c79a" transform="rotate(-8 30 46)"/><rect x="36" y="10" width="6" height="40" rx="2" fill="#e5484d" transform="rotate(10 39 48)"/><rect x="18" y="14" width="6" height="36" rx="2" fill="#2ec4b6" transform="rotate(-18 21 50)"/><path d="M10 42h40l-4 52H14z" fill="#1d4ed8"/><path d="M10 42h40v6H10z" fill="#1741b5"/><circle cx="22" cy="66" r="2.6" fill="#fff"/><circle cx="38" cy="66" r="2.6" fill="#fff"/><path d="M26 72q4 4 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="73" rx="3.5" ry="2" fill="#ffb3c1"/><ellipse cx="43" cy="73" rx="3.5" ry="2" fill="#ffb3c1"/></svg>
+   <svg viewBox="0 0 70 70" style="--h:72px"><path d="M35 20c-6-6-30-6-30 18s16 30 22 30c4 0 5-2 8-2s4 2 8 2c6 0 22-6 22-30S41 14 35 20z" fill="#e5484d"/><path d="M35 20c0-8 3-14 8-16" stroke="#6b3d1a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 10c6-6 16-4 18 0-6 4-14 4-18 0z" fill="#2ec4b6"/><ellipse cx="18" cy="32" rx="3.5" ry="7" fill="#fff" opacity=".35"/><circle cx="27" cy="42" r="2.6" fill="#3a1015"/><circle cx="43" cy="42" r="2.6" fill="#3a1015"/><circle cx="27.8" cy="41.2" r=".9" fill="#fff"/><circle cx="43.8" cy="41.2" r=".9" fill="#fff"/><path d="M32 47q3 3 6 0" stroke="#3a1015" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="21" cy="48" rx="4" ry="2.4" fill="#ffb3c1"/><ellipse cx="49" cy="48" rx="4" ry="2.4" fill="#ffb3c1"/></svg>
   </div>
   <div></div>
   <div class="right">
-   <div class="sticky hand"><span>tap a folder to open it</span><span>drag folders anywhere</span><span>+ adds more tabs</span></div>
-   <div class="plate"><h1>TeacherTabs</h1><small>your teaching tools</small></div>
-   <svg viewBox="0 0 70 72" style="--h:78px" aria-hidden="true"><path d="M8 14h44v44a10 10 0 0 1-10 10H18A10 10 0 0 1 8 58z" fill="#fff"/><path d="M52 24h6a9 9 0 0 1 0 18h-6" stroke="#fff" stroke-width="6" fill="none"/><path d="M8 14h44v8H8z" fill="#1d4ed8"/><text x="30" y="50" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="15" fill="#e5484d">A+</text><path d="M20 8c0-4 4-4 4-8M32 8c0-4 4-4 4-8" stroke="#ffffff99" stroke-width="2" fill="none"/></svg>
+   <div class="sticky hand"><span>tap a folder to open it</span><span>drag folders anywhere</span><span>+ adds more tabs ♡</span></div>
+   <div class="plate"><h1><span class="star">★</span> TeacherTabs <span class="star">★</span></h1><small>your teaching tools</small></div>
+   <svg viewBox="0 0 70 72" style="--h:78px" aria-hidden="true"><path d="M8 14h44v44a10 10 0 0 1-10 10H18A10 10 0 0 1 8 58z" fill="#fff"/><path d="M52 24h6a9 9 0 0 1 0 18h-6" stroke="#fff" stroke-width="6" fill="none"/><path d="M8 14h44v8H8z" fill="#1d4ed8"/><circle cx="22" cy="40" r="2.6" fill="#1c2a4a"/><circle cx="38" cy="40" r="2.6" fill="#1c2a4a"/><path d="M27 45q3 3 6 0" stroke="#1c2a4a" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="47" rx="4" ry="2.4" fill="#ffb3c1"/><ellipse cx="43" cy="47" rx="4" ry="2.4" fill="#ffb3c1"/><path d="M30 56c-3-3-6-1-6 1 0 3 6 6 6 6s6-3 6-6c0-2-3-4-6-1z" fill="#e5484d"/><path d="M20 8c0-4 4-4 4-8M32 8c0-4 4-4 4-8" stroke="#ffffff99" stroke-width="2" fill="none"/></svg>
   </div>
  </div>
  <footer>Made by a teacher, for teachers · your desktop is saved in this browser</footer>
@@ -201,7 +217,7 @@ function place(id){
  const s=slots().find(s=>!used.some(u=>Math.abs(u.x-s.x)<8&&Math.abs(u.y-s.y)<12))||{x:40,y:40};
  pos[id]={x:s.x,y:s.y};return pos[id];
 }
-function iconHTML(t,i,anim){const p=place(t.id);return `<button class="ico${anim?' pop':''}" data-id="${t.id}" style="left:${p.x}%;top:${p.y}%;${anim?`animation-delay:${.15*i}s`:''}" aria-label="Open ${esc(t.name)}"><div class="fold" style="background:${t.color}">${IC[t.icon]||''}</div><span>${esc(t.name)}</span></button>`}
+function iconHTML(t,i,anim){const p=place(t.id);return `<button class="ico${anim?' pop':''}" data-id="${t.id}" style="left:${p.x}%;top:${p.y}%;${anim?`animation-delay:${.15*i}s`:''}" aria-label="Open ${esc(t.name)}"><div class="fold" style="background:${t.color}"><i></i>${IC[t.icon]||''}<i></i></div><span>${esc(t.name)}</span></button>`}
 function renderIcons(anim){$('icons').innerHTML=desk.map((id,i)=>iconHTML(byId[id],i,anim)).join('');save();$('bin').querySelector('b')?.remove();if(bin.length)$('bin').insertAdjacentHTML('beforeend',`<b>${bin.length}</b>`)}
 function applyWall(){const w=WALLS.find(w=>w[0]===wall)||WALLS[0];scr.style.background=w[2]}
 
