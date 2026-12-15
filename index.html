@@ -4,22 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TeacherTabs</title>
-<meta name="claude:search" content="TeacherTabs is a hub of classroom and school tools made by a teacher. Each tool is a colored file folder standing in a filing drawer; tap a folder to see what it does and open it, or add it to your own drawer of favorites. Looks like a purple header over a charcoal file drawer full of bright folders; similar to an app launcher or teacher toolkit page.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='20' rx='3' fill='%235B45C9'/%3E%3Cpath d='M3 12V8a2 2 0 0 1 2-2h8l3 3h0' fill='%235B45C9'/%3E%3Crect x='3' y='5' width='11' height='6' rx='2' fill='%2350C9CE'/%3E%3C/svg%3E">
+<meta name="claude:search" content="TeacherTabs is a teacher's toolkit shown as a giant cute computer on a wooden teacher's desk with a pencil cup, an apple, a mug and a nameplate. Teaching tools appear as colorful folders on the computer's desktop; open the Tab Library to add more, drag folders around, drop them in Lost and found, change the wallpaper, and keep a sticky note. Looks like a playful red, white and blue desktop operating system in a classroom; similar to an app launcher or personal start page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='20' rx='5' fill='%231d4ed8'/%3E%3Crect x='5' y='7' width='22' height='14' rx='3' fill='%238ec5ff'/%3E%3Crect x='8' y='11' width='9' height='7' rx='1.5' fill='%23e5484d'/%3E%3Crect x='8' y='9.5' width='4' height='2.5' rx='1' fill='%23e5484d'/%3E%3Crect x='12' y='25' width='8' height='4' rx='1' fill='%231d4ed8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Gaegu:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141127);--ink:light-dark(#1e1833,#f3efff);--soft:light-dark(#5e5677,#b9b0d6);--line:light-dark(#e3dbff,#352d5c);--pri:#5B45C9;--teal:#139EA5;--drawer:light-dark(#2E382E,#232a23);--deep:#2a1747}
+:root{color-scheme:light dark;--wall:light-dark(#dfeaff,#18213a);--dot:light-dark(#c9dbff,#222d4a);--wood:light-dark(#c98b52,#6e4a2b);--wood2:light-dark(#b87a43,#5f3f24);--edge:light-dark(#8f5a2c,#45301c);--ink:light-dark(#1c2a4a,#eef2ff);--soft:light-dark(#55627f,#a9b4d0);--blue:#1d4ed8;--red:#e5484d;--yellow:#ffd24d;--teal:#2ec4b6;--sky:#8ec5ff;--coral:#ff6b6b;--hole:light-dark(#eef1f6,#0a0f1d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-a{color:inherit}
-button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:8px 14px;font-weight:700}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+html,body{margin:0;min-height:100%}
+body{color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background:var(--wall) radial-gradient(var(--dot) 2px,transparent 3px) 0 0/34px 34px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;font-weight:800}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.hand{font-family:Gaegu,cursive;font-weight:700}
 svg{width:22px;height:22px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -27,68 +24,139 @@ svg{width:22px;height:22px;flex:none}
 <body>
 
 <style>
-header{background:var(--pri);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(26px,3.6vw,34px)}
-.logo svg{width:1.2em;height:1.2em}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;padding:9px 12px;border-radius:12px;min-height:44px}
-nav a[aria-current=page]{background:#fff;color:var(--deep)}
-nav b{background:#50C9CE;color:#063a3c;border-radius:99px;padding:0 8px;font-size:13px}
-.hero h1{font-size:clamp(34px,5.5vw,52px);max-width:16ch}
-.hero p{font-size:18px;color:var(--soft);max-width:56ch;margin:12px 0 0}
+.room{position:relative;z-index:2;padding:clamp(18px,3vw,36px) 16px 0;max-width:1180px;margin:0 auto}
 </style>
-<header class="band" style="padding-block:14px">
- <div class="wrap">
-  <a class="logo" href="#all"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="26" height="20" rx="3" fill="#fff"/><rect x="3" y="5" width="12" height="7" rx="2" fill="#50C9CE"/><rect x="8" y="15" width="16" height="2.4" rx="1.2" fill="#5B45C9" opacity=".35"/><rect x="8" y="20" width="10" height="2.4" rx="1.2" fill="#5B45C9" opacity=".35"/></svg>TeacherTabs</a>
-  <nav aria-label="Views"><a href="#all" data-v="all">All tabs</a><a href="#mine" data-v="mine">My drawer <b id="mycount">0</b></a></nav>
- </div>
-</header>
-
-<section class="band hero" style="padding-bottom:12px">
- <div class="wrap">
-  <h1 id="title">Every teaching tool, one drawer</h1>
-  <p id="lede">Classroom and school tools made by a teacher. Tap a folder to see what's inside, then open it or add it to your drawer.</p>
- </div>
-</section>
+<div class="room">
+<style>
+.mon{background:#fff;border:5px solid var(--blue);border-radius:clamp(20px,3vw,34px);padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) clamp(30px,3.6vw,42px);box-shadow:0 8px 0 var(--blue);position:relative;max-width:1060px;margin:0 auto}
+.mon::after{content:'';position:absolute;bottom:clamp(9px,1.2vw,14px);left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red)}
+.stand{width:min(180px,30%);height:26px;margin:0 auto;background:var(--blue);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.base{width:min(280px,46%);height:12px;margin:0 auto;background:var(--blue);border-radius:8px}
+#scr{position:relative;aspect-ratio:16/10;border-radius:clamp(10px,1.4vw,16px);overflow:hidden;background:linear-gradient(#8ec5ff,#d6ecff);user-select:none;-webkit-user-select:none;touch-action:none}
+@media(max-width:640px){#scr{aspect-ratio:3/4}}
+.bar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:rgba(255,255,255,.88);font-family:Fredoka,sans-serif;font-size:14px;color:#1c2a4a;z-index:5}
+.bar b{font-weight:600;color:var(--blue)}
+</style>
+ <div class="mon">
+  <div id="scr" role="application" aria-label="TeacherTabs desktop">
+   <div class="bar"><b>TeacherTabs</b><span id="clock"></span></div>
 
 <style>
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
-.drawer{background:var(--drawer);border-radius:22px 22px 0 0;padding:52px clamp(14px,3vw,32px) 0;position:relative}
-.drawer::after{content:'';display:block;height:26px;margin:0 calc(-1*clamp(14px,3vw,32px));background:light-dark(#1f261f,#171c17);border-radius:0 0 22px 22px}
-.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:56px 16px;align-items:end}
-.f{position:relative;background:var(--c);color:var(--ci);border-radius:4px 14px 6px 6px;padding:18px 16px 16px;min-height:200px;display:flex;flex-direction:column;gap:6px;transition:transform .2s ease;cursor:pointer;box-shadow:0 -1px 0 rgba(255,255,255,.35) inset}
-.f .tab{position:absolute;bottom:100%;left:var(--tx,0);background:var(--c);color:var(--ci);padding:6px 14px 4px;border-radius:10px 10px 0 0;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;white-space:nowrap;max-width:85%;overflow:hidden;text-overflow:ellipsis}
-.f:hover,.f.open{transform:translateY(-22px)}
-.f .ic{width:48px;height:48px;border-radius:14px;background:var(--ct);color:#fff;display:grid;place-items:center}
-.f .ic svg{width:28px;height:28px}
-.f h3{font-size:22px;margin-top:4px}
-.f p{margin:0}
-.f .who{font-size:13px;font-weight:800;opacity:.85}
-.f .addr{font-size:13px;opacity:.85}
-.f .acts{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
-.f .go{background:var(--ct);color:#fff;text-decoration:none;display:inline-flex;align-items:center;padding:8px 16px;border-radius:12px;font-weight:800;min-height:44px}
-.f .add{background:rgba(255,255,255,.55);color:var(--ci)}
-.f .add[aria-pressed=true]{background:var(--ci);color:var(--c)}
-.f .soon{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;border:2px dashed var(--ct);font-weight:800}
-.f .more{display:none}.f.open .more,.f:hover .more,.f:focus-within .more{display:block}
-.empty{grid-column:1/-1;color:#e8efe8;background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.25);border-radius:16px;padding:26px;margin-bottom:30px}
-.empty b{display:block;font-family:Fredoka,sans-serif;font-size:22px;color:#fff;margin-bottom:4px}
-.empty a{color:#9ff4ef}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:40}
-#toast[hidden]{display:none}
-footer{color:var(--soft);font-size:14px}
+.ico{position:absolute;width:96px;display:grid;justify-items:center;gap:4px;background:none;padding:6px 2px;min-height:0;font-weight:700;color:#1c2a4a;border-radius:10px;z-index:2;touch-action:none}
+.ico:hover{background:rgba(255,255,255,.35)}
+.ico.drag{z-index:20;opacity:.9;transform:scale(1.06)}
+.ico.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
+.ico span{font-size:13px;line-height:1.25;background:rgba(255,255,255,.9);padding:1px 7px;border-radius:7px;text-align:center;font-family:Fredoka,sans-serif;font-weight:500}
+.fold{width:62px;height:46px;position:relative;border-radius:4px 8px 8px 8px;display:grid;place-items:center;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.fold::before{content:'';position:absolute;left:0;top:-8px;width:26px;height:10px;border-radius:5px 5px 0 0;background:inherit;filter:brightness(.88)}
+.fold svg{width:24px;height:24px}
+.bin{right:10px;bottom:76px;left:auto}
+@media(max-width:640px){.bin{bottom:auto;top:52%}}
+.bin .can{width:50px;height:52px;display:grid;place-items:center;background:#fff;border:3px solid var(--blue);border-radius:6px 6px 12px 12px;color:var(--blue);position:relative}
+.bin .can::before{content:'';position:absolute;top:-9px;left:-6px;right:-6px;height:7px;background:var(--red);border-radius:4px}
+.bin.hot .can{background:var(--yellow);transform:scale(1.12)}
+.bin b{position:absolute;top:-4px;right:14px;background:var(--red);color:#fff;font-size:12px;border-radius:99px;padding:0 7px}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
-<main class="band" style="padding-top:8px">
- <div class="wrap">
-  <div class="chips" id="chips"></div>
-  <div class="drawer"><div class="files" id="files"></div></div>
+   <div id="icons"></div>
+   <button class="ico bin" id="bin" aria-label="Lost and found"><div class="can"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></div><span>Lost and found</span></button>
+
+<style>
+#note{position:absolute;top:44px;right:16px;width:min(200px,42%);background:#fff3a6;color:#3b3000;padding:22px 12px 10px;box-shadow:0 4px 10px rgba(0,0,0,.15);transform:rotate(2deg);z-index:3}
+#note[hidden]{display:none}
+#note::before{content:'';position:absolute;top:-8px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(142,197,255,.75);transform:rotate(-3deg)}
+#note textarea{width:100%;height:96px;border:0;background:transparent;resize:none;font:22px/1.15 Gaegu,cursive;color:inherit;padding:0}
+#note textarea:focus{outline:none}
+#note .x{position:absolute;top:2px;right:4px;background:none;min-height:28px;padding:2px 8px;color:#7a6400;font-size:18px}
+</style>
+   <div id="note" hidden><button class="x" id="notex" aria-label="Hide sticky note">×</button><label class="sr" for="notetxt" style="position:absolute;left:-9999px">Sticky note</label><textarea id="notetxt" placeholder="Jot a reminder…"></textarea></div>
+
+<style>
+.dock{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.82);padding:6px 8px;border-radius:18px;z-index:6;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.dock button{display:grid;justify-items:center;gap:2px;background:none;padding:4px 6px;min-height:0;font-family:Fredoka,sans-serif;font-weight:500;font-size:12px;color:#1c2a4a}
+.dock i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.dock button:hover i{transform:translateY(-3px)}
+</style>
+   <nav class="dock" aria-label="Dock">
+    <button id="d-lib"><i style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i>Tab Library</button>
+    <button id="d-wall"><i style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg></i>Wallpaper</button>
+    <button id="d-note"><i style="background:#e0b400"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/></svg></i>Sticky note</button>
+   </nav>
+
+<style>
+.win{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);width:min(92%,460px);max-height:82%;display:flex;flex-direction:column;background:#fff;color:#1c2a4a;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:10;overflow:hidden;animation:win .25s ease-out}
+.win[hidden]{display:none}
+@keyframes win{from{opacity:0;transform:translate(-50%,-40%) scale(.92)}}
+.wt{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:var(--wc,var(--blue));color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
+.wt span{flex:1}
+.wt button{background:rgba(255,255,255,.25);color:inherit;min-height:34px;width:34px;padding:0;border-radius:50%;font-size:20px;line-height:1}
+.wb{padding:14px 16px 16px;overflow:auto;display:grid;gap:10px}
+.wb p{margin:0}
+.who{font-weight:800;color:#55627f;font-size:14px}
+.addr{font-size:14px;color:#55627f}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.go{background:var(--blue);color:#fff;text-decoration:none;display:inline-flex;align-items:center;padding:8px 18px;border-radius:12px;font-weight:800;min-height:44px}
+.ghost{background:#fff;color:#1c2a4a;border:2px solid #d5dcea}
+.soon{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:12px;border:2px dashed #b9c3d8;font-weight:800;color:#55627f}
+.lib{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e6ebf3}
+.lib:first-child{border-top:0}
+.lib .fold{width:44px;height:33px}.lib .fold svg{width:18px;height:18px}.lib .fold::before{width:18px;height:7px;top:-6px}
+.lib b{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;display:block}
+.lib small{color:#55627f;font-size:14px}
+.on{background:#e8f7f5;color:#0b5a52}
+.walls{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.walls button{height:76px;border-radius:10px;border:3px solid transparent;padding:0;position:relative;overflow:hidden}
+.walls button[aria-pressed=true]{border-color:var(--blue)}
+.walls span{position:absolute;left:4px;bottom:4px;background:#fff;color:#1c2a4a;font-size:12px;border-radius:6px;padding:0 6px;font-weight:700}
+.empty{color:#55627f}
+</style>
+   <section class="win" id="win" hidden aria-labelledby="wtitle"><div class="wt" id="wbar"><span id="wtitle"></span><button id="wx" aria-label="Close window">×</button></div><div class="wb" id="wbody"></div></section>
+
+<style>
+#hello{position:absolute;inset:0;display:grid;place-items:center;z-index:30;background:rgba(255,255,255,.6);transition:opacity .5s}
+#hello div{text-align:center;color:var(--blue)}
+#hello b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(30px,5vw,52px)}
+#hello span{font-size:clamp(20px,2.6vw,28px);color:var(--red)}
+#hello.out{opacity:0;pointer-events:none}
+#toast{position:absolute;left:50%;top:40px;transform:translateX(-50%);background:#1c2a4a;color:#fff;padding:8px 14px;border-radius:10px;font-weight:700;z-index:40;font-size:14px;white-space:nowrap}
+#toast[hidden]{display:none}
+</style>
+   <div id="hello"><div><b id="hi">Good morning!</b><span class="hand">your desktop is ready</span></div></div>
+   <div id="toast" hidden role="status"></div>
+  </div>
  </div>
-</main>
-<div id="toast" hidden role="status"></div>
-<footer class="band"><div class="wrap">TeacherTabs · made by a teacher, for teachers · your drawer is saved in this browser.</div></footer>
+ <div class="stand"></div><div class="base"></div>
+</div>
+
+<style>
+.desk{position:relative;margin-top:-14px;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(120,70,30,.12) 9px 11px,transparent 11px 23px,rgba(255,255,255,.06) 23px 25px),var(--wood);border-top:10px solid var(--edge);padding:20px 16px 10px}
+.desk::after{content:'';display:block;height:26px;margin:16px -16px -10px;background:var(--edge)}
+.stuff{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:end}
+.left,.right{display:flex;gap:14px;align-items:end}
+.left svg,.right svg{width:auto;height:var(--h,70px)}
+.plate{background:linear-gradient(#2a3a66,#1c2a4a);color:#fff;border-radius:8px 8px 4px 4px;padding:8px 18px 10px;box-shadow:0 6px 0 #0f1830;text-align:center}
+.plate h1{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(22px,3vw,32px);line-height:1.1;color:#ffd24d}
+.plate small{display:block;font-size:13px;color:#cfd8f2}
+.sticky{background:#fff3a6;color:#3b3000;padding:10px 14px;transform:rotate(-3deg);box-shadow:0 4px 8px rgba(0,0,0,.18);font-size:20px;line-height:1.15;max-width:250px}
+.sticky span{display:block}
+footer{text-align:center;color:#fff;font-size:14px;margin-top:10px;position:relative;z-index:1}
+@media(max-width:760px){.stuff{grid-template-columns:1fr}.left{display:none}.right{justify-content:center;flex-wrap:wrap}.sticky{order:-1}}
+</style>
+<div class="desk">
+ <div class="stuff">
+  <div class="left" aria-hidden="true">
+   <svg viewBox="0 -8 60 104" style="--h:110px"><rect x="27" y="2" width="6" height="44" rx="2" fill="#ffd24d" transform="rotate(-8 30 46)"/><path d="M26 2l4-8 4 8z" fill="#f2c79a" transform="rotate(-8 30 46)"/><rect x="36" y="10" width="6" height="40" rx="2" fill="#e5484d" transform="rotate(10 39 48)"/><rect x="18" y="14" width="6" height="36" rx="2" fill="#2ec4b6" transform="rotate(-18 21 50)"/><path d="M10 42h40l-4 52H14z" fill="#1d4ed8"/><path d="M10 42h40v6H10z" fill="#1741b5"/><circle cx="30" cy="70" r="7" fill="#fff" opacity=".9"/></svg>
+   <svg viewBox="0 0 70 70" style="--h:72px"><path d="M35 20c-6-6-30-6-30 18s16 30 22 30c4 0 5-2 8-2s4 2 8 2c6 0 22-6 22-30S41 14 35 20z" fill="#e5484d"/><path d="M35 20c0-8 3-14 8-16" stroke="#6b3d1a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 10c6-6 16-4 18 0-6 4-14 4-18 0z" fill="#2ec4b6"/><ellipse cx="20" cy="34" rx="4" ry="8" fill="#fff" opacity=".35"/></svg>
+  </div>
+  <div></div>
+  <div class="right">
+   <div class="sticky hand"><span>tap a folder to open it</span><span>drag folders anywhere</span><span>+ adds more tabs</span></div>
+   <div class="plate"><h1>TeacherTabs</h1><small>your teaching tools</small></div>
+   <svg viewBox="0 0 70 72" style="--h:78px" aria-hidden="true"><path d="M8 14h44v44a10 10 0 0 1-10 10H18A10 10 0 0 1 8 58z" fill="#fff"/><path d="M52 24h6a9 9 0 0 1 0 18h-6" stroke="#fff" stroke-width="6" fill="none"/><path d="M8 14h44v8H8z" fill="#1d4ed8"/><text x="30" y="50" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="15" fill="#e5484d">A+</text><path d="M20 8c0-4 4-4 4-8M32 8c0-4 4-4 4-8" stroke="#ffffff99" stroke-width="2" fill="none"/></svg>
+  </div>
+ </div>
+ <footer>Made by a teacher, for teachers · your desktop is saved in this browser</footer>
+</div>
 
 <script>
 {
@@ -96,52 +164,95 @@ const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const IC={
  pause:SV('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'),
  cube:SV('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'),
- bus:SV('<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 21v-4M16 21v-4M7 14h.01M17 14h.01"/>'),
+ bus:SV('<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 21v-4M16 21v-4"/>'),
  trophy:SV('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h2a2 2 0 0 1 0 4h-2M7 6H5a2 2 0 0 0 0 4h2"/>')
 };
-/* Edit this list to add or change folders. Leave url empty for "Coming soon". */
+/* Edit this list to add tools. Leave url empty to show "Coming soon". starter:true puts it on new desktops. */
 const TOOLS=[
- {id:'pause',name:'Pause Points',desc:'Quick summarizing stops for any lesson, with sentence stems in English and Spanish.',who:'For teachers',cat:'teaching',url:'https://pausepoints.stemstarters.com/',addr:'pausepoints.stemstarters.com',c:'#CECBF6',ci:'#26215C',ct:'#5B45C9',icon:'pause'},
- {id:'quest',name:'3D Print Quest',desc:'Design challenges that take students from an idea to a 3D print.',who:'For students',cat:'maker',url:'https://app.stemstarters.com/',addr:'app.stemstarters.com',c:'#9FE1CB',ci:'#04342C',ct:'#0F6E56',icon:'cube'},
- {id:'dismissal',name:'Dismissal Magic',desc:'A calmer, more organized afternoon dismissal.',who:'For schools',cat:'school',url:'',addr:'',c:'#FAC775',ci:'#412402',ct:'#BA7517',icon:'bus'},
- {id:'house',name:'House Points',desc:'Trackers for a school house points system.',who:'For classrooms',cat:'school',url:'',addr:'',c:'#F4C0D1',ci:'#4B1528',ct:'#993556',icon:'trophy'}
+ {id:'pause',name:'Pause Points',desc:'Quick summarizing stops for any lesson, with sentence stems in English and Spanish.',who:'For teachers',url:'https://pausepoints.stemstarters.com/',addr:'pausepoints.stemstarters.com',color:'#e5484d',icon:'pause',starter:true},
+ {id:'quest',name:'3D Print Quest',desc:'Design challenges that take students from an idea to a 3D print.',who:'For students',url:'https://app.stemstarters.com/',addr:'app.stemstarters.com',color:'#1d9e93',icon:'cube',starter:true},
+ {id:'dismissal',name:'Dismissal Magic',desc:'A calmer, more organized afternoon dismissal.',who:'For schools',url:'',addr:'',color:'#e0a800',icon:'bus'},
+ {id:'house',name:'House Points',desc:'Trackers for a school house points system.',who:'For classrooms',url:'',addr:'',color:'#2f6fdb',icon:'trophy'}
 ];
-const CATS=[['any','All'],['teaching','Teaching'],['maker','Maker and STEM'],['school','School-wide']];
+const WALLS=[
+ ['sky','Sky','linear-gradient(#8ec5ff,#d6ecff)'],
+ ['stripes','Candy stripes','repeating-linear-gradient(45deg,#ffd6d6 0 18px,#fff 18px 36px)'],
+ ['dots','Blue polka dots','#1d4ed8 radial-gradient(rgba(255,255,255,.35) 4px,transparent 5px) 0 0/30px 30px'],
+ ['notebook','Notebook','#fff repeating-linear-gradient(#fff 0 23px,#a9cbee 23px 24px)'],
+ ['chalk','Chalkboard','#2f4f3f radial-gradient(rgba(255,255,255,.07) 1px,transparent 2px) 0 0/7px 7px'],
+ ['cork','Corkboard','#c99a63 radial-gradient(rgba(90,55,20,.25) 1.5px,transparent 2.5px) 0 0/9px 11px'],
+ ['sunny','Sunshine','radial-gradient(circle at 80% 15%,#fff6c2,#ffd24d 70%)'],
+ ['flag','Red, white and blue','linear-gradient(135deg,#1d4ed8 0 33%,#fff 33% 66%,#e5484d 66%)']
+];
+const byId=Object.fromEntries(TOOLS.map(t=>[t.id,t]));
 const store={get(k,d){try{const v=localStorage.getItem('tt.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tt.'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-let mine=store.get('drawer',[]),cat='any',view='all';
-const TX=['0%','22%','44%','12%','34%'];
-function folder(t,i){
- const on=mine.includes(t.id);
- return `<article class="f" tabindex="0" style="--c:${t.c};--ci:${t.ci};--ct:${t.ct};--tx:${TX[i%TX.length]}" aria-label="${esc(t.name)}">
-  <span class="tab">${esc(t.name)}</span>
-  <div class="ic">${IC[t.icon]||''}</div>
-  <h3>${esc(t.name)}</h3>
-  <div class="who">${esc(t.who)}</div>
-  <div class="more"><p>${esc(t.desc)}</p>${t.addr?`<div class="addr">${esc(t.addr)}</div>`:''}</div>
-  <div class="acts">${t.url?`<a class="go" href="${esc(t.url)}">Open</a>`:`<span class="soon">Coming soon</span>`}<button class="add" data-id="${t.id}" aria-pressed="${on}">${on?'In my drawer':'+ My drawer'}</button></div>
- </article>`;
+const scr=$('scr');
+let desk=store.get('desk',null);if(!Array.isArray(desk))desk=TOOLS.filter(t=>t.starter).map(t=>t.id);
+desk=desk.filter(id=>byId[id]);
+let pos=store.get('pos',{}),bin=store.get('bin',[]).filter(id=>byId[id]),wall=store.get('wall','sky');
+const save=()=>{store.set('desk',desk);store.set('pos',pos);store.set('bin',bin)};
+
+function slots(){const out=[],cols=scr.clientWidth<520?3:6;for(let c=0;c<cols;c++)for(let r=0;r<3;r++)out.push({x:2+c*(scr.clientWidth<520?30:15),y:13+r*24});return out}
+function place(id){
+ if(pos[id])return pos[id];
+ const used=desk.filter(d=>d!==id&&pos[d]).map(d=>pos[d]);
+ const s=slots().find(s=>!used.some(u=>Math.abs(u.x-s.x)<8&&Math.abs(u.y-s.y)<12))||{x:40,y:40};
+ pos[id]={x:s.x,y:s.y};return pos[id];
 }
-function render(){
- document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',false)||a.dataset.v===view&&a.setAttribute('aria-current','page'));
- $('mycount').textContent=mine.length;
- $('title').textContent=view==='mine'?'My drawer':'Every teaching tool, one drawer';
- $('lede').textContent=view==='mine'?'The folders you use most, saved on this device.':"Classroom and school tools made by a teacher. Tap a folder to see what's inside, then open it or add it to your drawer.";
- $('chips').hidden=view==='mine';
- $('chips').innerHTML=CATS.map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="${cat===k}">${l}</button>`).join('');
- let list=TOOLS.filter(t=>view==='mine'?mine.includes(t.id):cat==='any'||t.cat===cat);
- $('files').innerHTML=list.length?list.map(folder).join(''):(view==='mine'?'<div class="empty"><b>Your drawer is empty</b>Tap “+ My drawer” on any folder to keep it here. <a href="#all">Browse all tabs</a></div>':'<div class="empty"><b>Nothing here yet</b>More folders are on the way.</div>');
-}
+function iconHTML(t,i,anim){const p=place(t.id);return `<button class="ico${anim?' pop':''}" data-id="${t.id}" style="left:${p.x}%;top:${p.y}%;${anim?`animation-delay:${.15*i}s`:''}" aria-label="Open ${esc(t.name)}"><div class="fold" style="background:${t.color}">${IC[t.icon]||''}</div><span>${esc(t.name)}</span></button>`}
+function renderIcons(anim){$('icons').innerHTML=desk.map((id,i)=>iconHTML(byId[id],i,anim)).join('');save();$('bin').querySelector('b')?.remove();if(bin.length)$('bin').insertAdjacentHTML('beforeend',`<b>${bin.length}</b>`)}
+function applyWall(){const w=WALLS.find(w=>w[0]===wall)||WALLS[0];scr.style.background=w[2]}
+
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,1800)}
-document.addEventListener('click',e=>{
- const c=e.target.closest('.chip');if(c){cat=c.dataset.c;render();return}
- const b=e.target.closest('.add');if(b){const id=b.dataset.id,on=!mine.includes(id);mine=on?[...mine,id]:mine.filter(x=>x!==id);store.set('drawer',mine);toast(on?'Added to your drawer':'Removed from your drawer');render();return}
- const f=e.target.closest('.f');if(f&&!e.target.closest('a,button')){const was=f.classList.contains('open');document.querySelectorAll('.f.open').forEach(x=>x.classList.remove('open'));if(!was)f.classList.add('open')}
+function openWin(title,color,html){$('wtitle').textContent=title;$('wbar').style.setProperty('--wc',color);$('wbody').innerHTML=html;$('win').hidden=false;$('wx').focus()}
+function closeWin(){$('win').hidden=true}
+function folderWin(id){const t=byId[id];openWin(t.name,t.color,`<p>${esc(t.desc)}</p><div class="who">${esc(t.who)}</div>${t.addr?`<div class="addr">${esc(t.addr)}</div>`:''}<div class="row">${t.url?`<a class="go" href="${esc(t.url)}">Open ${esc(t.name)}</a>`:'<span class="soon">Coming soon</span>'}<button class="ghost" data-act="remove" data-id="${t.id}">Move to Lost and found</button></div>`)}
+function libWin(){openWin('Tab Library','#1d4ed8',TOOLS.map(t=>{const on=desk.includes(t.id);return `<div class="lib"><div class="fold" style="background:${t.color}">${IC[t.icon]||''}</div><div><b>${esc(t.name)}</b><small>${esc(t.who)}${t.url?'':' · coming soon'}</small></div>${on?'<button class="on" data-act="noop" aria-disabled="true">On desktop</button>':`<button class="go" data-act="add" data-id="${t.id}">Add</button>`}</div>`}).join(''))}
+function wallWin(){openWin('Wallpaper','#e5484d',`<div class="walls">${WALLS.map(w=>`<button data-act="wall" data-w="${w[0]}" aria-pressed="${w[0]===wall}" style="background:${w[2]}"><span>${w[1]}</span></button>`).join('')}</div>`)}
+function binWin(){openWin('Lost and found','#1c2a4a',bin.length?bin.map(id=>{const t=byId[id];return `<div class="lib"><div class="fold" style="background:${t.color}">${IC[t.icon]||''}</div><div><b>${esc(t.name)}</b><small>${esc(t.who)}</small></div><button class="go" data-act="restore" data-id="${id}">Put back</button></div>`}).join(''):'<p class="empty">Nothing here. Drag a folder onto Lost and found to tidy your desktop. It stays in the Tab Library too.</p>')}
+
+function add(id){if(desk.includes(id))return;desk.push(id);bin=bin.filter(b=>b!==id);delete pos[id];renderIcons(false);const el=document.querySelector(`.ico[data-id="${id}"]`);el&&el.classList.add('pop');toast(`${byId[id].name} added to your desktop`)}
+function remove(id){desk=desk.filter(d=>d!==id);if(!bin.includes(id))bin.push(id);delete pos[id];renderIcons(false);toast(`${byId[id].name} moved to Lost and found`)}
+
+$('wbody').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='add'){add(id);libWin()}
+ if(a==='remove'){remove(id);closeWin()}
+ if(a==='restore'){add(id);binWin()}
+ if(a==='wall'){wall=b.dataset.w;store.set('wall',wall);applyWall();wallWin()}
 });
-function route(){view=location.hash==='#mine'?'mine':'all';render()}
-window.addEventListener('hashchange',route);
-route();
+$('wx').onclick=closeWin;
+$('d-lib').onclick=libWin;$('d-wall').onclick=wallWin;
+$('d-note').onclick=()=>{const n=$('note');n.hidden=!n.hidden;store.set('noteOn',!n.hidden);if(!n.hidden)$('notetxt').focus()};
+$('notex').onclick=()=>{$('note').hidden=true;store.set('noteOn',false)};
+$('notetxt').value=store.get('note','');$('notetxt').oninput=e=>store.set('note',e.target.value);
+$('note').hidden=!store.get('noteOn',true);
+$('bin').onclick=()=>{if(!dragged)binWin()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('win').hidden)closeWin()});
+
+let drag=null,dragged=false;
+$('icons').addEventListener('pointerdown',e=>{const el=e.target.closest('.ico');if(!el||e.button>0)return;const r=scr.getBoundingClientRect(),b=el.getBoundingClientRect();drag={el,id:el.dataset.id,sx:e.clientX,sy:e.clientY,ox:e.clientX-b.left,oy:e.clientY-b.top,r,moved:false};el.setPointerCapture(e.pointerId)});
+$('icons').addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;drag.moved=true;drag.el.classList.add('drag');drag.el.classList.remove('pop');const r=drag.r,w=drag.el.offsetWidth,h=drag.el.offsetHeight;
+ const x=Math.min(Math.max(e.clientX-r.left-drag.ox,0),r.width-w),y=Math.min(Math.max(e.clientY-r.top-drag.oy,30),r.height-h);
+ drag.el.style.left=x/r.width*100+'%';drag.el.style.top=y/r.height*100+'%';
+ const bb=$('bin').getBoundingClientRect();$('bin').classList.toggle('hot',e.clientX>bb.left&&e.clientX<bb.right&&e.clientY>bb.top&&e.clientY<bb.bottom)});
+function endDrag(e){if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag');
+ if(!d.moved){folderWin(d.id);return}
+ dragged=true;setTimeout(()=>dragged=false,50);
+ if($('bin').classList.contains('hot')){$('bin').classList.remove('hot');remove(d.id);return}
+ pos[d.id]={x:parseFloat(d.el.style.left),y:parseFloat(d.el.style.top)};save()}
+$('icons').addEventListener('pointerup',endDrag);$('icons').addEventListener('pointercancel',endDrag);
+$('icons').addEventListener('keydown',e=>{const el=e.target.closest('.ico');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();folderWin(el.dataset.id)}});
+
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})+'  '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
+tick();setInterval(tick,20000);
+const hr=new Date().getHours();$('hi').textContent=hr<12?'Good morning!':hr<17?'Good afternoon!':'Good evening!';
+applyWall();
+const quiet=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const start=()=>{$('hello').classList.add('out');renderIcons(!quiet)};
+if(quiet)start();else setTimeout(start,1100);
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!drag)renderIcons(false)},150)}).observe(scr);
 }
 </script>
 </body>
