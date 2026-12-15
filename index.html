@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TeacherTabs</title>
-<meta name="claude:search" content="TeacherTabs is a teacher's toolkit shown as a giant laptop on a wooden teacher's table with a pencil cup, an apple, a mug and a nameplate. Teaching tools appear as colorful folders on the computer's desktop; open the Tab Library to add more, drag folders around, drop them in Lost and found, change the wallpaper, and keep a sticky note. Looks like a bright red, white and blue desktop on a laptop sitting on a wooden table in a softly lit classroom; similar to an app launcher or personal start page.">
+<meta name="claude:search" content="TeacherTabs is a teacher's toolkit shown as a giant computer screen sitting on a light wooden teacher's desk with a pencil cup, an apple, a mug and a nameplate. Teaching tools appear as colorful folders on the computer's desktop; open the Tab Library to add more, drag folders around, drop them in Lost and found, change the wallpaper, and keep a sticky note. Looks like a bright red, white and blue desktop on a computer sitting on a light wooden desk in a softly lit classroom; similar to an app launcher or personal start page.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='20' rx='5' fill='%231d4ed8'/%3E%3Crect x='5' y='7' width='22' height='14' rx='3' fill='%238ec5ff'/%3E%3Crect x='8' y='11' width='9' height='7' rx='1.5' fill='%23e5484d'/%3E%3Crect x='8' y='9.5' width='4' height='2.5' rx='1' fill='%23e5484d'/%3E%3Crect x='12' y='25' width='8' height='4' rx='1' fill='%231d4ed8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Gaegu:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--wall:light-dark(#e3ecfb,#18213a);--wall2:light-dark(#f3f0ea,#1f2338);--glow:light-dark(rgba(255,255,255,.85),rgba(255,236,190,.18));--wood:light-dark(#c98b52,#6e4a2b);--wood2:light-dark(#b87a43,#5f3f24);--edge:light-dark(#8f5a2c,#45301c);--ink:light-dark(#1c2a4a,#eef2ff);--soft:light-dark(#55627f,#a9b4d0);--blue:#1d4ed8;--red:#e5484d;--yellow:#ffd24d;--teal:#2ec4b6;--sky:#8ec5ff;--coral:#ff6b6b;--hole:light-dark(#eef1f6,#0a0f1d)}
+:root{color-scheme:light dark;--top:light-dark(#e2c49b,#5b4630);--top2:light-dark(#d6b383,#4d3b28);--front:light-dark(#b98d5a,#3b2c1d);--wall:light-dark(#e3ecfb,#18213a);--wall2:light-dark(#f3f0ea,#1f2338);--glow:light-dark(rgba(255,255,255,.85),rgba(255,236,190,.18));--wood:light-dark(#c98b52,#6e4a2b);--wood2:light-dark(#b87a43,#5f3f24);--edge:light-dark(#8f5a2c,#45301c);--ink:light-dark(#1c2a4a,#eef2ff);--soft:light-dark(#55627f,#a9b4d0);--blue:#1d4ed8;--red:#e5484d;--yellow:#ffd24d;--teal:#2ec4b6;--sky:#8ec5ff;--coral:#ff6b6b;--hole:light-dark(#eef1f6,#0a0f1d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
@@ -38,14 +38,11 @@ svg{width:22px;height:22px;flex:none}
 <div class="room">
 <span class="sp" style="left:2%;top:6%;--c:#ffd24d;--s:26px;animation-delay:0s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="sp" style="left:96%;top:14%;--c:#e5484d;--s:20px;animation-delay:0.6s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="sp" style="left:3%;top:58%;--c:#8ec5ff;--s:18px;animation-delay:1.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="sp" style="left:95%;top:64%;--c:#ffd24d;--s:24px;animation-delay:0.3s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span><span class="sp" style="left:50%;top:0.5%;--c:#ff8fab;--s:16px;animation-delay:0.9s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11z" fill="currentColor"/></svg></span>
 <style>
-.mon{background:#1c2a4a;border-radius:clamp(14px,2vw,22px) clamp(14px,2vw,22px) 4px 4px;padding:clamp(8px,1.1vw,14px);position:relative;max-width:1060px;margin:0 auto;box-shadow:0 0 0 2px #2c3d66 inset}
-.mon::after{content:none}
+.mon{background:#fff;border:5px solid var(--blue);border-radius:clamp(20px,3vw,34px);padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) clamp(30px,3.6vw,42px);box-shadow:0 8px 0 var(--blue);position:relative;max-width:1060px;margin:0 auto}
+.mon::after{content:'';position:absolute;bottom:clamp(9px,1.2vw,14px);left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red)}
 
-.deck{position:relative;max-width:1160px;margin:0 auto;width:calc(100% + 8%);left:-4%;height:clamp(30px,5vw,62px);background:linear-gradient(#e6e9ef,#bfc5d0);clip-path:polygon(4% 0,96% 0,100% 82%,99% 100%,1% 100%,0 82%)}
-.keys{position:absolute;top:14%;left:14%;right:14%;height:44%;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#d3d8e1 calc(5% - 2px) 5%),repeating-linear-gradient(0deg,transparent 0 calc(25% - 2px),#d3d8e1 calc(25% - 2px) 25%),#2b3242;clip-path:polygon(1% 0,99% 0,100% 100%,0 100%)}
-.pad{position:absolute;left:50%;bottom:12%;width:20%;height:22%;transform:translateX(-50%);border-radius:4px;background:rgba(40,50,70,.12)}
-.stand{display:none;width:min(180px,30%);height:26px;margin:0 auto;background:var(--blue);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
-.base{width:min(280px,46%);height:12px;margin:0 auto;background:var(--blue);border-radius:8px}
+.stand{position:relative;width:min(180px,30%);height:26px;margin:0 auto;background:var(--blue);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.base{position:relative;width:min(300px,48%);height:14px;margin:0 auto;background:var(--blue);border-radius:8px 8px 10px 10px;box-shadow:0 12px 16px -4px rgba(60,35,10,.35)}
 #scr{position:relative;aspect-ratio:16/10;border-radius:clamp(10px,1.4vw,16px);overflow:hidden;background:linear-gradient(#8ec5ff,#d6ecff);user-select:none;-webkit-user-select:none;touch-action:none}
 @media(max-width:640px){#scr{aspect-ratio:3/4}}
 .bar{position:absolute;top:0;left:0;right:0;height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 12px;background:rgba(255,255,255,.88);font-family:Fredoka,sans-serif;font-size:14px;color:#1c2a4a;z-index:5}
@@ -139,12 +136,12 @@ svg{width:22px;height:22px;flex:none}
    <div id="toast" hidden role="status"></div>
   </div>
  </div>
- <div class="deck" aria-hidden="true"><div class="keys"></div><div class="pad"></div></div>
+ <div class="stand"></div><div class="base"></div>
 </div>
 
 <style>
-.desk{position:relative;margin-top:calc(-1*clamp(18px,3vw,38px));padding-top:calc(clamp(18px,3vw,38px) + 26px)!important;background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(120,70,30,.12) 9px 11px,transparent 11px 23px,rgba(255,255,255,.06) 23px 25px),var(--wood);padding:20px 16px 10px;box-shadow:inset 0 14px 18px -10px rgba(0,0,0,.18)}
-.desk::after{content:'';display:block;height:26px;margin:16px -16px -10px;background:var(--edge)}
+.desk{position:relative;margin-top:-92px;padding:118px 16px 10px;background:linear-gradient(rgba(255,255,255,.28),transparent 70px),repeating-linear-gradient(178deg,transparent 0 22px,rgba(140,95,45,.07) 22px 24px,transparent 24px 41px,rgba(255,255,255,.08) 41px 43px),linear-gradient(var(--top),var(--top2))}
+.desk::after{content:'';display:block;height:22px;margin:16px -16px -10px;background:linear-gradient(var(--front),color-mix(in srgb,var(--front) 75%,#000));box-shadow:0 10px 18px rgba(0,0,0,.18)}
 .stuff{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:end}
 .left,.right{display:flex;gap:14px;align-items:end}
 .left svg,.right svg{width:auto;height:var(--h,70px)}
@@ -154,7 +151,7 @@ svg{width:22px;height:22px;flex:none}
 .plate small{display:block;font-size:13px;color:#cfd8f2}
 .sticky{background:#fff3a6;color:#3b3000;padding:10px 14px;transform:rotate(-3deg);box-shadow:0 4px 8px rgba(0,0,0,.18);font-size:20px;line-height:1.15;max-width:250px}
 .sticky span{display:block}
-footer{text-align:center;color:#fff;font-size:14px;margin-top:10px;position:relative;z-index:1}
+footer{text-align:center;color:light-dark(#6b4b26,#e7d6bd);font-size:14px;margin-top:10px;position:relative;z-index:1}
 @media(max-width:760px){.stuff{grid-template-columns:1fr}.left{display:none}.right{justify-content:center;flex-wrap:wrap}.sticky{order:-1}}
 </style>
 <div class="desk">
